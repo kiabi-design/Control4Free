@@ -8,15 +8,15 @@
 #define C4F_S 1.5f
 
 /* The page's palette (:root). */
-#define C4F_TEXT         C4F_RGBA(244, 247, 255, 1)
-#define C4F_MUTED        C4F_RGBA(226, 236, 255, .72f)
-#define C4F_FAINT        C4F_RGBA(226, 236, 255, .46f)
+#define C4F_TEXT         C4F_RGBA(255, 255, 255, 1)
+#define C4F_MUTED        C4F_RGBA(200, 200, 200, .72f)
+#define C4F_FAINT        C4F_RGBA(180, 180, 180, .46f)
 #define C4F_LINE         C4F_RGBA(255, 255, 255, .16f)
 #define C4F_LINE_SOFT    C4F_RGBA(255, 255, 255, .09f)
-#define C4F_PANEL        C4F_RGBA(3, 16, 44, .55f)
-#define C4F_PANEL_STRONG C4F_RGBA(2, 11, 31, .86f)
-#define C4F_TILE         C4F_RGBA(12, 40, 98, .5f)
-#define C4F_ACCENT       C4F_RGBA(58, 140, 255, 1)
+#define C4F_PANEL        C4F_RGBA(20, 20, 20, .55f)
+#define C4F_PANEL_STRONG C4F_RGBA(10, 10, 10, .86f)
+#define C4F_TILE         C4F_RGBA(40, 40, 40, .5f)
+#define C4F_ACCENT       C4F_RGBA(255, 255, 255, 1)
 #define C4F_OK           C4F_RGBA(69, 224, 138, 1)
 #define C4F_WARN         C4F_RGBA(255, 208, 77, 1)
 #define C4F_BAD          C4F_RGBA(255, 107, 125, 1)

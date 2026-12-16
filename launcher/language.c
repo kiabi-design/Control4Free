@@ -13,11 +13,12 @@ int sceSystemServiceParamGetInt(int id, int *value);
 #define C4F_SYSTEM_LANG_PORTUGUESE 7
 #define C4F_SYSTEM_LANG_PORTUGUESE_BR 17
 #define C4F_SYSTEM_LANG_ARABIC 21
+#define C4F_SYSTEM_LANG_RUSSIAN 10
 
 #define C4F_LANGUAGE_DIR "/data/control4free"
 #define C4F_LANGUAGE_FILE C4F_LANGUAGE_DIR "/launcher-language"
 
-static const char *const c4fLanguageNames[C4F_LANGUAGE_COUNT] = { "auto", "en", "pt-BR", "ar" };
+static const char *const c4fLanguageNames[C4F_LANGUAGE_COUNT] = { "auto", "en", "pt-BR", "ar", "ru" };
 static int c4fActiveLanguage = C4F_LANGUAGE_ENGLISH;
 
 int c4fLanguageLoad(void)
@@ -51,6 +52,7 @@ static int c4fSystemLanguage(void)
     if (language == C4F_SYSTEM_LANG_ARABIC) return C4F_LANGUAGE_ARABIC;
     if (language == C4F_SYSTEM_LANG_PORTUGUESE || language == C4F_SYSTEM_LANG_PORTUGUESE_BR)
         return C4F_LANGUAGE_PORTUGUESE;
+    if (language == C4F_SYSTEM_LANG_RUSSIAN) return C4F_LANGUAGE_RUSSIAN;
     return C4F_LANGUAGE_ENGLISH;
 }
 
@@ -64,7 +66,8 @@ void c4fLanguageUse(int choice)
     used = selected;
     c4fActiveLanguage = selected;
     c4fSetTextTranslation(selected == C4F_LANGUAGE_PORTUGUESE ? c4fPortugueseText :
-                          selected == C4F_LANGUAGE_ARABIC ? c4fArabicText : NULL);
+                          selected == C4F_LANGUAGE_ARABIC ? c4fArabicText :
+                          selected == C4F_LANGUAGE_RUSSIAN ? c4fRussianText : NULL);
     c4fSetTextDirection(selected == C4F_LANGUAGE_ARABIC);
 }
 
@@ -499,6 +502,240 @@ static const C4fPhrase c4fArabic[] = {
     { "Rumbling: small motor", "اهتزاز: المحرك الصغير" },
     { "Hold L3 + R3 for two seconds for the menu: change user, rumble, light bar, leave.", "اضغط مطولًا L3 + R3 لمدة ثانيتين لفتح القائمة: المستخدم والاهتزاز والإضاءة والخروج." },
     { "L1  Language: Arabic", "L1  اللغة: العربية" },
+{ "L1  Language: Russian", "L1  язык: русский" },
+};
+
+/* ---- Russian translations ---- */
+
+static const C4fPhrase c4fRussian[] = {
+    /* Main screen */
+    { "Not responding", "Не отвечает" },
+    { "Check Control4Free", "Проверьте Control4Free" },
+    { "Something answers on port 4264 but not the way this app expects. If an older Control4Free is running, stop it on its controller page or restart the PS4.",
+      "Что-то отвечает на порту 4264, но не так, как ожидает это приложение. Если запущена более старая версия Control4Free, остановите её на странице контроллера или перезагрузите PS4." },
+    { "App error", "Ошибка приложения" },
+    { "Reopen the app", "Откройте приложение заново" },
+    { "The app could not start properly. Close it with the PS button and open it again. Control4Free itself is not affected.",
+      "Приложение не смогло запуститься правильно. Закройте его кнопкой PS и откройте снова. Сам Control4Free не затронут." },
+    { "Working", "Работает" },
+    { "Please wait", "Пожалуйста, подождите" },
+    { "Checking", "Проверка" },
+    { "1 controller connected", "Подключён 1 контроллер" },
+    { "%d controllers connected", "Подключено контроллеров: %d" },
+    { "Running", "Запущен" },
+    { "Control4Free is running", "Control4Free запущен" },
+    { "Open the address or scan the code on your phone or PC. Pick a controller there, then choose its user on the PS4.",
+      "Откройте адрес или отсканируйте код на телефоне или ПК. Выберите контроллер там, затем выберите его пользователя на PS4." },
+    { "Stopped", "Остановлен" },
+    { "Start Control4Free", "Запустить Control4Free" },
+    { "It starts with GoldHEN after each restart. To start now, enable GoldHEN's PayLoader Server and press Cross.",
+      "Он запускается с GoldHEN после каждой перезагрузки. Чтобы запустить сейчас, включите PayLoader Server в GoldHEN и нажмите Крест." },
+    { "Not running", "Не запущен" },
+    { "Set up Control4Free", "Настроить Control4Free" },
+    { "Press Cross to set up auto-start. To start Control4Free now, enable GoldHEN's PayLoader Server.",
+      "Нажмите Крест для настройки автозапуска. Чтобы запустить Control4Free сейчас, включите PayLoader Server в GoldHEN." },
+    { "Open on your phone or PC", "Откройте на телефоне или ПК" },
+    { "Connect the PS4 to your home network", "Подключите PS4 к домашней сети" },
+    { "Use the same network as the PS4. Touch, a keyboard and gamepads connected to the phone or PC all work.",
+      "Используйте ту же сеть, что и PS4. Касания, клавиатура и геймпады, подключённые к телефону или ПК, все работают." },
+    { "Working...", "Работает..." },
+    { "Scan with your phone's camera", "Отсканируйте камерой телефона" },
+    { "The code appears once it runs", "Код появится, когда он запустится" },
+    { "Installed %s; running %s", "Установлено %s; запущено %s" },
+    { "Press Square, then Cross to stop, and Cross again to start this app's version. All players disconnect.",
+      "Нажмите Квадрат, потом Крест для остановки, и Крест снова для запуска версии этого приложения. Все игроки отключатся." },
+    { "Starts by itself with GoldHEN", "Запускается сам с GoldHEN" },
+    { "GoldHEN starts Control4Free each time it loads. Closing this app leaves your controllers running. Turn off other controller plugins in your games.",
+      "GoldHEN запускает Control4Free каждый раз при загрузке. Закрытие этого приложения оставляет контроллеры работающими. Отключите другие плагины контроллеров в играх." },
+    { "Auto-start uses an older Control4Free", "Автозапуск использует старую версию Control4Free" },
+    { "Press Triangle to update auto-start. GoldHEN uses this version after the next restart.",
+      "Нажмите Треугольник для обновления автозапуска. GoldHEN будет использовать эту версию после следующей перезагрузки." },
+    { "Auto-start is off", "Автозапуск выключен" },
+    { "Press Triangle to turn auto-start on. GoldHEN then starts Control4Free each time it loads.",
+      "Нажмите Треугольник, чтобы включить автозапуск. Тогда GoldHEN будет запускать Control4Free при каждой загрузке." },
+    { "Auto-start status unknown", "Статус автозапуска неизвестен" },
+    { "Checking with GoldHEN...", "Проверка с GoldHEN..." },
+    { "TV remote: OK opens actions / arrows select / Back returns", "Пульт ТВ: OK открывает действия / стрелки выбирают / Назад возвращает" },
+    { "L1  Language: automatic", "L1  Язык: автоматический" },
+    { "L1  Language: English", "L1  Язык: English" },
+    { "L1  Language: Portuguese (Brazil)", "L1  Язык: португальский (Бразилия)" },
+    { "L1  Language: Arabic", "L1  Язык: арабский" },
+    { "L1  Language: Russian", "L1  Язык: русский" },
+    { "Start", "Запуск" },
+    { "Set up", "Настройка" },
+    { "Turn off auto-start", "Выключить автозапуск" },
+    { "Update auto-start", "Обновить автозапуск" },
+    { "Turn on auto-start", "Включить автозапуск" },
+    { "Stop", "Остановить" },
+    { "Test controllers", "Тест контроллеров" },
+    { "Close", "Закрыть" },
+
+    /* Actions and stopping */
+    { "Actions", "Действия" },
+    { "Working... You can return to the screen.", "Работает... Вы можете вернуться на экран." },
+    { "Use arrows or the D-pad to choose an action.", "Используйте стрелки или крестовину для выбора действия." },
+    { "Select", "Выбрать" },
+    { "Back", "Назад" },
+    { "TV remote: OK select / Back return", "Пульт ТВ: OK выбор / Назад возврат" },
+    { "Stop Control4Free?", "Остановить Control4Free?" },
+    { "Every controller disconnects. You can start Control4Free again from this screen.",
+      "Все контроллеры отключатся. Вы можете запустить Control4Free снова с этого экрана." },
+    { "Cancel", "Отмена" },
+    { "Arrows / D-pad: select    OK / Cross: confirm    Back / Circle: cancel",
+      "Стрелки / крестовина: выбор    OK / Крест: подтвердить    Назад / Круг: отмена" },
+    { "Resume", "Продолжить" },
+    { "Set up and start", "Настроить и запустить" },
+    { "Turn auto-start off", "Выключить автозапуск" },
+    { "Turn auto-start on", "Включить автозапуск" },
+    { "Stop Control4Free", "Остановить Control4Free" },
+    { "Close app", "Закрыть приложение" },
+    { "Capture kernel log", "Захватить лог ядра" },
+
+    /* What the app last did */
+    { "Checking Control4Free...", "Проверка Control4Free..." },
+    { "Could not initialize launcher. Close with PS and retry.", "Не удалось инициализировать лаунчер. Закройте кнопкой PS и попробуйте снова." },
+    { "Could not initialize input. Close with PS and retry.", "Не удалось инициализировать ввод. Закройте кнопкой PS и попробуйте снова." },
+    { "Setting up Control4Free. Please wait...", "Настройка Control4Free. Пожалуйста, подождите..." },
+    { "Starting Control4Free. Please wait...", "Запуск Control4Free. Пожалуйста, подождите..." },
+    { "Stopping and releasing controllers...", "Остановка и освобождение контроллеров..." },
+    { "Turning auto-start off...", "Выключение автозапуска..." },
+    { "Turning auto-start on...", "Включение автозапуска..." },
+    { "Set up and running. GoldHEN will also start it after each restart.",
+      "Настроено и запущено. GoldHEN также запустит его после каждой перезагрузки." },
+    { "Ready. Open the address on your phone or PC.", "Готово. Откройте адрес на телефоне или ПК." },
+    { "Not running.", "Не запущено." },
+    { "The app cannot reach Control4Free: %s", "Приложение не может подключиться к Control4Free: %s" },
+    { "No answer the app understands: %s", "Нет ответа, который понимает приложение: %s" },
+    { "Already running. Open the address on your phone or PC.", "Уже запущено. Откройте адрес на телефоне или ПК." },
+    { "The app cannot check whether Control4Free is running (%s).", "Приложение не может проверить, запущен ли Control4Free (%s)." },
+    { "Control4Free is not responding (%s). Wait a moment after waking. If it stays stuck, restart the PS4.",
+      "Control4Free не отвечает (%s). Подождите немного после пробуждения. Если зависло, перезагрузите PS4." },
+    { "The payload is missing. Reinstall the Control4Free package.", "Пейлоад отсутствует. Переустановите пакет Control4Free." },
+    { "The bundled payload is damaged. Reinstall the Control4Free package.", "Встроенный пейлоад повреждён. Переустановите пакет Control4Free." },
+    { "PayLoader did not answer (errno %d). Enable PayLoader Server in GoldHEN > Server Settings, then retry Start.",
+      "PayLoader не ответил (errno %d). Включите PayLoader Server в GoldHEN > Настройки сервера, затем попробуйте Запуск снова." },
+    { "The transfer to PayLoader broke off. Retry Start.", "Передача в PayLoader прервалась. Попробуйте Запуск снова." },
+    { "Sent, but Control4Free did not start (%s). Retry Start.", "Отправлено, но Control4Free не запустился (%s). Попробуйте Запуск снова." },
+    { "Stopped. Ready to start again.", "Остановлено. Готово к повторному запуску." },
+    { "The app cannot reach Control4Free (%s). Stop it on its controller page.",
+      "Приложение не может подключиться к Control4Free (%s). Остановите его на странице контроллера." },
+    { "This copy does not answer the app (%s). Stop it on its controller page.",
+      "Эта копия не отвечает приложению (%s). Остановите её на странице контроллера." },
+    { "Stop was not confirmed (%s). Check the controller page.", "Остановка не подтверждена (%s). Проверьте страницу контроллера." },
+    { "Still stopping. Wait a moment, then try again.", "Всё ещё останавливается. Подождите немного, затем попробуйте снова." },
+    { "the status reply is not from Control4Free", "ответ со статусом не от Control4Free" },
+    { "Auto-start is on. %s", "Автозапуск включен. %s" },
+    { "the bundled payload could not be read", "не удалось прочитать встроенный пейлоад" },
+    { "GoldHEN did not let the app check (errno %d)", "GoldHEN не дал приложению проверить (errno %d)" },
+    { "Could not inspect AutoRun (errno %d)", "Не удалось проверить AutoRun (errno %d)" },
+    { "Enabled, but the payload is missing; choose Update auto-start in Actions or press Triangle",
+      "Включено, но пейлоад отсутствует; выберите Обновить автозапуск в Действиях или нажмите Треугольник" },
+    { "Enabled, but the payload cannot be inspected (errno %d)", "Включено, но пейлоад нельзя проверить (errno %d)" },
+    { "The bundled payload could not be read. Reinstall the Control4Free package.",
+      "Не удалось прочитать встроенный пейлоад. Переустановите пакет Control4Free." },
+    { "GoldHEN did not let the app set up auto-start (errno %d).", "GoldHEN не дал приложению настроить автозапуск (errno %d)." },
+    { "Could not copy Control4Free to /data/payloads (errno %d).", "Не удалось скопировать Control4Free в /data/payloads (errno %d)." },
+    { "Could not add Control4Free to GoldHEN's AutoRun list (errno %d).",
+      "Не удалось добавить Control4Free в список AutoRun GoldHEN (errno %d)." },
+    { "Auto-start is on. GoldHEN starts Control4Free each time it loads.",
+      "Автозапуск включен. GoldHEN запускает Control4Free при каждой загрузке." },
+    { "GoldHEN did not let the app change auto-start (errno %d).", "GoldHEN не дал приложению изменить автозапуск (errno %d)." },
+    { "Could not change GoldHEN's AutoRun list (errno %d).", "Не удалось изменить список AutoRun GoldHEN (errno %d)." },
+    { "Auto-start is off. Start Control4Free here with Cross, or from GoldHEN's Payloader LaunchPad.",
+      "Автозапуск выключен. Запустите Control4Free здесь Крестом или из Payloader LaunchPad GoldHEN." },
+
+    /* Controller test */
+    { "Controller test", "Тест контроллера" },
+    { "See the controller input received by this PS4. Select a user, then press buttons or move the sticks. PS and Share go to the PS4 itself and aren't shown here.",
+      "Посмотрите ввод контроллера, полученный этим PS4. Выберите пользователя, затем нажимайте кнопки или двигайте стики. PS и Share идут напрямую в PS4 и не показаны здесь." },
+    { "Sticks", "Стики" },
+    { "Left", "Левый" },
+    { "Right", "Правый" },
+    { "Triggers", "Триггеры" },
+    { "Motion", "Движение" },
+    { "Acceleration (G)", "Ускорение (G)" },
+    { "Gyro (rad/s)", "Гироскоп (рад/с)" },
+    { "Orientation", "Ориентация" },
+    { "Light bar", "Световая полоса" },
+    { "Hold L3 + R3: menu    TV remote: OK menu / Back leave", "Зажмите L3 + R3: меню    Пульт ТВ: OK меню / Назад выход" },
+    { "Waiting for the PS4's signed-in users...", "Ожидание вошедших пользователей PS4..." },
+    { "No touch", "Нет касания" },
+    { "Set by this test", "Установлено этим тестом" },
+    { "As the PS4 sets it", "Как устанавливает PS4" },
+    { "Controller page RTT", "RTT страницы контроллера" },
+    { "No controller page for this user", "Нет страницы контроллера для этого пользователя" },
+    { "C%d measuring...", "C%d измерение..." },
+    { "User %d", "Пользователь %d" },
+    { "The PS4 refused that (0x%08x).", "PS4 отказал в этом (0x%08x)." },
+    { "No other user is signed in.", "Нет других вошедших пользователей." },
+    { "This user has no controller to test.", "У этого пользователя нет контроллера для теста." },
+    { "Large motor: rumbling for a second.", "Большой мотор: вибрация на секунду." },
+    { "Small motor: rumbling for a second.", "Маленький мотор: вибрация на секунду." },
+    { "Light bar reset.", "Световая полоса сброшена." },
+    { "Orientation reset.", "Ориентация сброшена." },
+    { "Light bar set. It goes back to normal when you leave.", "Световая полоса установлена. Вернётся к нормальной при выходе." },
+    { "This user's controller is unavailable.", "Контроллер этого пользователя недоступен." },
+    { "Switch user", "Сменить пользователя" },
+    { "Rumble the large motor", "Вибрировать большим мотором" },
+    { "Rumble the small motor", "Вибрировать маленьким мотором" },
+    { "Choose the light-bar color", "Выбрать цвет световой полосы" },
+    { "Reset the light bar", "Сбросить световую полосу" },
+    { "Reset orientation", "Сбросить ориентацию" },
+    { "Back to the launcher", "Назад в лаунчер" },
+    { "Return to live input", "Вернуться к прямому вводу" },
+    { "Choose another player", "Выбрать другого игрока" },
+    { "Recenter motion", "Перецентрировать движение" },
+    { "Choose any RGB color", "Выбрать любой RGB цвет" },
+    { "One-second vibration", "Вибрация на секунду" },
+    { "Restore default color", "Восстановить цвет по умолчанию" },
+    { "No other signed-in user", "Нет других вошедших пользователей" },
+    { "Controller unavailable", "Контроллер недоступен" },
+    { "Large motor", "Большой мотор" },
+    { "Small motor", "Маленький мотор" },
+    { "Reset light", "Сбросить свет" },
+    { "Leave test", "Выйти из теста" },
+    { "Controller tools", "Инструменты контроллера" },
+    { "Mix red, green and blue. Changes preview on the selected controller.",
+      "Смешивайте красный, зелёный и синий. Изменения превью на выбранном контроллере." },
+    { "Test motion, vibration and the light bar.", "Тест движения, вибрации и световой полосы." },
+    { "D-pad or arrows to move", "Крестовина или стрелки для движения" },
+    { "Fast adjustment", "Быстрая настройка" },
+    { "Fine adjustment", "Точная настройка" },
+    { "Done", "Готово" },
+    { "Up/Down: channel / Left/Right: adjust / OK: step size / Back: done",
+      "Вверх/Вниз: канал / Влево/Вправо: настройка / OK: шаг / Назад: готово" },
+    { "No one signed in", "Никто не вошёл" },
+    { "Controller connected", "Контроллер подключён" },
+    { "No controller connected", "Контроллер не подключён" },
+    { "Signed out", "Вышел" },
+    { "Cannot read (0x%08x)", "Не удалось прочитать (0x%08x)" },
+    { "Opening controller...", "Открытие контроллера..." },
+    { "Waiting for a signed-in user", "Ожидание вошедшего пользователя" },
+    { "SELECTED USER", "ВЫБРАННЫЙ ПОЛЬЗОВАТЕЛЬ" },
+    { "CONTROLLER", "КОНТРОЛЛЕР" },
+    { "TEST OUTPUT", "ВЫВОД ТЕСТА" },
+    { "Light bar set by this test", "Световая полоса установлена этим тестом" },
+    { "Light bar: PS4 default", "Световая полоса: по умолчанию PS4" },
+    { "Large motor running", "Большой мотор работает" },
+    { "Small motor running", "Маленький мотор работает" },
+    { "The light bar returns to its PS4 color when you leave the tester.", "Световая полоса возвращается к цвету PS4 при выходе из тестера." },
+    { "Choose a tool, or resume testing to see live input.", "Выберите инструмент или продолжите тест, чтобы увидеть прямой ввод." },
+    { "Sign in another PS4 user to switch players here.", "Войдите другим пользователем PS4 для смены игрока здесь." },
+    { "Connect this user's controller to use this tool.", "Подключите контроллер этого пользователя для использования этого инструмента." },
+    { "Red", "Красный" },
+    { "Green", "Зелёный" },
+    { "Blue", "Синий" },
+    { "COLOR PREVIEW", "ПРЕВЬЮ ЦВЕТА" },
+    { "Cross / OK switches fine and fast", "Крест / OK переключает точно и быстро" },
+    { "Step: %d", "Шаг: %d" },
+    { "Reading this user's controller", "Чтение контроллера этого пользователя" },
+    { "The PS4 would not read it (0x%08x)", "PS4 не смог его прочитать (0x%08x)" },
+    { "No one is signed in", "Никто не вошёл" },
+    { "Opening this user's controller...", "Открытие контроллера этого пользователя..." },
+    { "Rumbling: large motor", "Вибрация: большой мотор" },
+    { "Rumbling: small motor", "Вибрация: маленький мотор" },
+    { "Hold L3 + R3 for two seconds for the menu: change user, rumble, light bar, leave.",
+      "Зажмите L3 + R3 на две секунды для меню: смена пользователя, вибрация, световая полоса, выход." },
 };
 
 static const char *c4fFind(const C4fPhrase *phrases, size_t count, const char *key)
@@ -520,14 +757,25 @@ const char *c4fArabicText(const char *key)
     return c4fFind(c4fArabic, sizeof(c4fArabic) / sizeof(c4fArabic[0]), key);
 }
 
+const char *c4fRussianText(const char *key)
+{
+    return c4fFind(c4fRussian, sizeof(c4fRussian) / sizeof(c4fRussian[0]), key);
+}
+
 const char *c4fTr(const char *key)
 {
     const char *translated = c4fActiveLanguage == C4F_LANGUAGE_PORTUGUESE ? c4fPortugueseText(key) :
-                             c4fActiveLanguage == C4F_LANGUAGE_ARABIC ? c4fArabicText(key) : NULL;
+                             c4fActiveLanguage == C4F_LANGUAGE_ARABIC ? c4fArabicText(key) :
+                             c4fActiveLanguage == C4F_LANGUAGE_RUSSIAN ? c4fRussianText(key) : NULL;
     return translated ? translated : key;
 }
 
 int c4fLanguageIsArabic(void)
 {
     return c4fActiveLanguage == C4F_LANGUAGE_ARABIC;
+}
+
+int c4fLanguageIsRussian(void)
+{
+    return c4fActiveLanguage == C4F_LANGUAGE_RUSSIAN;
 }

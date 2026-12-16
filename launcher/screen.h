@@ -21,7 +21,7 @@ typedef enum {
 } C4fLauncherAction;
 /* The app's language, cycled with L1 (language.h). */
 enum { C4F_LANGUAGE_AUTO, C4F_LANGUAGE_ENGLISH, C4F_LANGUAGE_PORTUGUESE,
-       C4F_LANGUAGE_ARABIC, C4F_LANGUAGE_COUNT };
+       C4F_LANGUAGE_ARABIC, C4F_LANGUAGE_RUSSIAN, C4F_LANGUAGE_COUNT };
 /* Connection round trips for the selected user's virtual-controller slots.
  * A negative RTT means that no fresh measurement is available yet. */
 typedef struct {

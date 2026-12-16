@@ -15,9 +15,11 @@ void c4fLanguageUse(int choice);
 /* Exact source-key lookups, returning NULL when a catalog has no entry. */
 const char *c4fPortugueseText(const char *key);
 const char *c4fArabicText(const char *key);
+const char *c4fRussianText(const char *key);
 /* Active-language lookup; an unknown key is returned unchanged. */
 const char *c4fTr(const char *key);
 int c4fLanguageIsArabic(void);
+int c4fLanguageIsRussian(void);
 
 #ifdef __cplusplus
 }
