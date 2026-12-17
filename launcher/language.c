@@ -502,7 +502,6 @@ static const C4fPhrase c4fArabic[] = {
     { "Rumbling: small motor", "اهتزاز: المحرك الصغير" },
     { "Hold L3 + R3 for two seconds for the menu: change user, rumble, light bar, leave.", "اضغط مطولًا L3 + R3 لمدة ثانيتين لفتح القائمة: المستخدم والاهتزاز والإضاءة والخروج." },
     { "L1  Language: Arabic", "L1  اللغة: العربية" },
-{ "L1  Language: Russian", "L1  язык: русский" },
 };
 
 /* ---- Russian translations ---- */
